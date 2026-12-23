@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fábio Almeida | Portfolio</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans (títulos/UI) & Cormorant Garamond (detalhe editorial) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+          },
+          colors: {
+            accent: {
+              DEFAULT: '#F25C1F',
+              dark: '#D9480F',
+              soft: '#FDE6DB',
+              tint: '#FFF5F0',
+            },
+            ink: {
+              DEFAULT: '#18181B',
+              muted: '#52525B',
+              light: '#A1A1AA',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #F4F1EE;
+      color: #18181B;
+    }
+
+    /* Cada seção funciona como um slide limpo em estilo Canva */
+    .slide-card {
+      position: relative;
+      background-color: #FFFFFF;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 12px 36px -16px rgba(24, 24, 27, 0.12);
+      border: 1px solid rgba(242, 92, 31, 0.08);
+    }
+
+    /* Barra lateral numerada idêntica ao modelo */
+    .step-rail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0;
+      user-select: none;
+    }
+
+    .step-dot {
+      width: 1.45rem;
+      height: 1.45rem;
+      border-radius: 9999px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #A1A1AA;
+      border: 1px solid #E4E4E7;
+      background: #FFFFFF;
+      transition: all 0.2s ease;
+    }
+
+    .step-dot.active {
+      background: #F25C1F;
+      color: #FFFFFF;
+      border-color: #F25C1F;
+      transform: scale(1.1);
+      box-shadow: 0 4px 12px rgba(242, 92, 31, 0.35);
+    }
+
+    /* Três pontinhos laranja decorativos */
+    .orange-dots {
+      display: inline-flex;
+      gap: 0.3rem;
+      align-items: center;
+    }
+
+    .orange-dots span {
+      width: 0.4rem;
+      height: 0.4rem;
+      border-radius: 9999px;
+      background-color: #F25C1F;
+      display: inline-block;
+    }
+
+    /* Embed responsivo 16:9 para vídeos */
+    .video-frame {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      background: #18181B;
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- Barra superior fixa com idioma PT / EN no canto superior direito -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-accent-soft">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#cover" class="flex items-center gap-2.5 text-ink font-extrabold tracking-tight text-sm sm:text-base">
+        <span class="orange-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Fábio Almeida</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-ink-muted">
+        <a href="#hello" class="hover:text-accent transition" data-i18n="nav_hello">Olá</a>
+        <a href="#education" class="hover:text-accent transition" data-i18n="nav_edu">Formação</a>
+        <a href="#experience" class="hover:text-accent transition" data-i18n="nav_exp">Experiência</a>
+        <a href="#project-1" class="hover:text-accent transition" data-i18n="nav_projects">Projetos</a>
+        <a href="#drive-archive" class="hover:text-accent transition" data-i18n="nav_drive">Matérias</a>
+      </nav>
+
+      <!-- Dois botões interativos PT / EN -->
+      <div class="flex items-center bg-accent-tint border border-accent-soft p-1 rounded-full" role="group" aria-label="Language switch">
+        <button
+          id="btn-pt"
+          type="button"
+          onclick="setLanguage('pt')"
+          class="px-3.5 py-1 text-xs font-bold rounded-full transition cursor-pointer bg-accent text-white shadow-sm"
+          aria-pressed="true"
+        >
+          PT
+        </button>
+        <button
+          id="btn-en"
+          type="button"
+          onclick="setLanguage('en')"
+          class="px-3.5 py-1 text-xs font-bold rounded-full transition cursor-pointer text-ink-muted hover:text-accent"
+          aria-pressed="false"
+        >
+          EN
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8 sm:space-y-12">
+
+    <!-- SLIDE 1: CAPA / PORTFOLIO -->
+    <section id="cover" class="slide-card min-h-[420px] sm:min-h-[520px] flex flex-col items-center justify-center text-center px-6 py-20">
+      <!-- Arcos geométricos laranja e pêssego idênticos à capa do modelo -->
+      <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+        <circle cx="10" cy="40" r="320" fill="none" stroke="#FDE6DB" stroke-width="20" />
+        <circle cx="10" cy="40" r="320" fill="none" stroke="#F25C1F" stroke-width="2.5" opacity="0.85" />
+        <circle cx="980" cy="180" r="240" fill="none" stroke="#FDE6DB" stroke-width="14" />
+        <path d="M 800 560 A 180 180 0 0 1 1000 360 L 1000 560 Z" fill="#F25C1F" />
+        <circle cx="260" cy="540" r="140" fill="none" stroke="#F25C1F" stroke-width="2" opacity="0.4" />
+      </svg>
+
+      <div class="relative z-10 space-y-3">
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-[0.22em] text-ink uppercase">
+          PORTFOLIO
+        </h1>
+        <p class="font-serif italic text-2xl sm:text-3xl text-ink-muted font-medium">
+          Fábio Almeida
+        </p>
+        <p class="text-xs sm:text-sm uppercase tracking-[0.3em] text-ink-light pt-6 font-semibold" data-i18n="cover_sub">
+          Jornalismo • 2027
+        </p>
+      </div>
+
+      <div class="absolute bottom-7 left-7 z-10 orange-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: HELLO / OLÁ -->
+    <section id="hello" class="slide-card p-6 sm:p-10 lg:p-12">
+      <!-- Arco decorativo superior direito -->
+      <svg class="absolute top-0 right-0 w-72 h-72 pointer-events-none opacity-80" viewBox="0 0 300 300" aria-hidden="true">
+        <circle cx="250" cy="20" r="160" fill="none" stroke="#FDE6DB" stroke-width="12" />
+        <circle cx="250" cy="20" r="160" fill="none" stroke="#F25C1F" stroke-width="2" opacity="0.7" />
+      </svg>
+
+      <div class="relative z-10 flex gap-5 sm:gap-8 items-start">
+        <!-- Barra lateral numerada -->
+        <aside class="hidden sm:block step-rail pt-2" aria-hidden="true">
+          <a href="#hello" class="step-dot active">1</a>
+          <a href="#education" class="step-dot">2</a>
+          <a href="#experience" class="step-dot">3</a>
+          <a href="#project-1" class="step-dot">4</a>
+          <a href="#project-2" class="step-dot">5</a>
+          <a href="#project-3" class="step-dot">6</a>
+          <a href="#project-4" class="step-dot">7</a>
+          <a href="#drive-archive" class="step-dot">8</a>
+          <a href="#contact" class="step-dot">9</a>
+        </aside>
+
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <h2 class="text-4xl sm:text-5xl font-extrabold text-ink tracking-tight" data-i18n="hello_title">Olá,</h2>
+            <div>
+              <p class="text-base sm:text-lg font-bold text-ink" data-i18n="hello_name">Eu sou o Fábio Almeida</p>
+              <p class="text-sm font-medium text-accent" data-i18n="hello_role">Estudante de Jornalismo | Rádio & Mídia Digital</p>
+            </div>
+            <p class="text-sm sm:text-base text-ink-muted leading-relaxed" data-i18n="hello_bio">
+              Estudante de Jornalismo na Faculdade Cásper Líbero (3º ano) e apresentador do programa <strong>Claquete Gazeta</strong> na Rádio Gazeta Online. Unindo apuração, comunicação ao vivo e análise de política, economia e cultura.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="#drive-archive" class="px-5 py-2.5 rounded-full bg-accent text-white text-xs sm:text-sm font-bold hover:bg-accent-dark transition" data-i18n="hello_btn_drive">
+                Ver fotos e matérias
+              </a>
+            </div>
+          </div>
+
+          <!-- Recorte orgânico lateral no estilo do slide 2 -->
+          <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
+            <div class="relative w-64 sm:w-72 min-h-80 rounded-l-[10rem] rounded-r-[2rem] overflow-hidden bg-accent-tint border-2 border-accent-soft p-5 text-center shadow-inner">
+              <img src="foto-perfil.jpg" alt="Retrato de Fábio Almeida" class="relative z-10 mx-auto w-28 h-28 rounded-full object-cover object-center border-4 border-white shadow-lg" />
+              <p class="text-sm font-bold text-ink mt-4" data-i18n="photo_slot_title">Jornalismo em campo</p>
+              <p class="text-xs text-ink-muted mt-1 leading-relaxed" data-i18n="photo_slot_desc">Registros de reportagens externas e experiências na Rádio Gazeta Online.</p>
+              <div class="grid grid-cols-2 gap-2 mt-4">
+                <img src="foto-radio-1.jpg" alt="Fábio durante uma reportagem externa" class="w-full h-20 rounded-xl object-cover object-center shadow-sm" />
+                <img src="foto-radio-2.jpg" alt="Fábio em atividade de reportagem" class="w-full h-20 rounded-xl object-cover object-center shadow-sm" />
+              </div>
+              <div class="absolute -bottom-8 right-6 w-24 h-24 rounded-full bg-accent"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: EDUCATION / FORMAÇÃO -->
+    <section id="education" class="slide-card p-6 sm:p-10 lg:p-12">
+      <div class="absolute top-6 right-8 orange-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+
+      <div class="flex gap-5 sm:gap-8 items-start">
+        <aside class="hidden sm:block step-rail pt-2" aria-hidden="true">
+          <a href="#hello" class="step-dot">1</a>
+          <a href="#education" class="step-dot active">2</a>
+          <a href="#experience" class="step-dot">3</a>
+          <a href="#project-1" class="step-dot">4</a>
+          <a href="#project-2" class="step-dot">5</a>
+          <a href="#project-3" class="step-dot">6</a>
+          <a href="#project-4" class="step-dot">7</a>
+          <a href="#drive-archive" class="step-dot">8</a>
+          <a href="#contact" class="step-dot">9</a>
+        </aside>
+
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink" data-i18n="edu_title">Formação</h2>
+
+            <div class="space-y-5">
+              <div class="border-l-2 border-accent pl-4 space-y-1">
+                <p class="text-xs font-bold text-accent uppercase tracking-wider">2025 – 2028</p>
+                <h3 class="text-base sm:text-lg font-bold text-ink">Faculdade Cásper Líbero</h3>
+                <p class="text-sm text-ink-muted leading-relaxed" data-i18n="edu_casper_desc">
+                  Bacharelado em Jornalismo (3º ano em andamento). Participação ativa em coberturas especiais, rádio laboratório e projetos editoriais.
+                </p>
+              </div>
+
+              <!-- Curso certificado pela Enap -->
+              <div class="border-l-2 border-accent pl-4 space-y-1">
+                <p class="text-xs font-bold text-accent uppercase tracking-wider" data-i18n="edu_enap_date">Maio/2026 • 50 horas • Nota 95</p>
+                <h3 class="text-base sm:text-lg font-bold text-ink" data-i18n="edu_enap_title">Enap — Comunicação Assertiva: Oratória, Retórica e Técnicas de Apresentação</h3>
+                <p class="text-sm text-ink-muted leading-relaxed" data-i18n="edu_enap_desc">
+                  Certificação pela Escola Nacional de Administração Pública (Enap), concluída entre 07/05/2026 e 24/05/2026 (Turma MAI/2026).
+                </p>
+              </div>
+
+              <!-- Certificação Intermediária — Cásper Líbero -->
+              <div class="border-l-2 border-accent pl-4 space-y-1">
+                <p class="text-xs font-bold text-accent uppercase tracking-wider" data-i18n="edu_casper_int_date">Junho/2026 • Percurso Formativo I</p>
+                <h3 class="text-base sm:text-lg font-bold text-ink" data-i18n="edu_casper_int_title">Cásper Líbero — Práticas de Narrativas Multimídia</h3>
+                <p class="text-sm text-ink-muted leading-relaxed" data-i18n="edu_casper_int_desc">
+                  Certificação Intermediária por Competências referente aos dois primeiros semestres letivos do curso de Jornalismo (texto, áudio e vídeo). Emitido em 30/06/2026.
+                </p>
+              </div>
+
+              <!-- Curso Gestão de Crise — Cásper Líbero -->
+              <div class="border-l-2 border-accent pl-4 space-y-1">
+                <p class="text-xs font-bold text-accent uppercase tracking-wider" data-i18n="edu_crisis_date">Maio/2026 • 4 horas</p>
+                <h3 class="text-base sm:text-lg font-bold text-ink" data-i18n="edu_crisis_title">Cásper Líbero — Gestão de Crise nas Redes Sociais</h3>
+                <p class="text-sm text-ink-muted leading-relaxed" data-i18n="edu_crisis_desc">
+                  Curso ministrado pelo Prof. Ricardo Nóbrega na Faculdade Cásper Líbero. Emitido em 06/05/2026.
+                </p>
+              </div>
+
+              <!-- Ensino Médio e Técnico — ETEC -->
+              <div class="border-l-2 border-accent pl-4 space-y-1">
+                <p class="text-xs font-bold text-accent uppercase tracking-wider">2020 – 2023</p>
+                <h3 class="text-base sm:text-lg font-bold text-ink" data-i18n="edu_etec_title">ETEC Vasco Antônio Venchiarutti</h3>
+                <p class="text-sm text-ink-muted leading-relaxed" data-i18n="edu_etec_desc">
+                  Ensino Médio Completo e formação em Logística e Gestão de Negócios (2020 – 2023).
+                </p>
+              </div>
+
+              <!-- Perfil do LinkedIn -->
+              <div class="border-l-2 border-accent-soft pl-4 space-y-2">
+                <p class="text-xs font-bold text-accent uppercase tracking-wider">LinkedIn</p>
+                <p class="text-sm text-ink-muted leading-relaxed" data-i18n="edu_linkedin_desc">
+                  Acompanhe minha trajetória acadêmica, certificados e atualizações profissionais diretamente no LinkedIn.
+                </p>
+                <a
+                  href="https://www.linkedin.com/in/fábio-barreto-de-almeida-4718a9357?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-accent text-white text-xs font-bold hover:bg-accent-dark transition"
+                  data-i18n="edu_linkedin_btn"
+                >
+                  Acessar meu LinkedIn →
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Composição limpa à direita -->
+          <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+            <div class="bg-accent-tint border border-accent-soft rounded-2xl p-5 flex flex-col justify-between min-h-[150px]">
+              <span class="text-xs font-bold uppercase tracking-wider text-accent" data-i18n="focus_label">Foco</span>
+              <p class="text-base font-bold text-ink" data-i18n="focus_val">Política, Economia, Mídia, Sociedade & Cultura</p>
+            </div>
+            <div class="bg-ink text-white rounded-2xl p-5 flex flex-col justify-between min-h-[150px]">
+              <span class="text-xs font-bold uppercase tracking-wider text-accent" data-i18n="lang_label">Idiomas</span>
+              <p class="text-base font-bold leading-snug" data-i18n="lang_val">Português (Nativo)<br/>Inglês (B2)<br/>Italiano (A1)<br/>Libras (Básico)</p>
+            </div>
+            <div class="col-span-2 bg-white border border-accent-soft rounded-2xl p-5 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-ink-light" data-i18n="location_label">Localização</p>
+                <p class="text-sm sm:text-base font-bold text-ink">São Paulo, Brasil</p>
+              </div>
+              <div class="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center font-bold text-xs">SP</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: EXPERIENCE / EXPERIÊNCIA -->
+    <section id="experience" class="slide-card p-6 sm:p-10 lg:p-12">
+      <div class="flex gap-5 sm:gap-8 items-start">
+        <aside class="hidden sm:block step-rail pt-2" aria-hidden="true">
+          <a href="#hello" class="step-dot">1</a>
+          <a href="#education" class="step-dot">2</a>
+          <a href="#experience" class="step-dot active">3</a>
+          <a href="#project-1" class="step-dot">4</a>
+          <a href="#project-2" class="step-dot">5</a>
+          <a href="#project-3" class="step-dot">6</a>
+          <a href="#project-4" class="step-dot">7</a>
+          <a href="#drive-archive" class="step-dot">8</a>
+          <a href="#contact" class="step-dot">9</a>
+        </aside>
+
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-6">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink" data-i18n="exp_title">Experiência</h2>
+
+            <div class="space-y-5">
+              <div class="border-l-2 border-accent pl-4 space-y-1">
+                <p class="text-xs font-bold text-accent uppercase tracking-wider" data-i18n="exp_radio_date">2026 – Atual</p>
+                <h3 class="text-base sm:text-lg font-bold text-ink" data-i18n="exp_radio_role">Monitor de Órgão Laboratorial de Rádio — <span class="text-accent">Rádio Gazeta Online</span></h3>
+                <p class="text-sm text-ink-muted leading-relaxed" data-i18n="exp_radio_desc">
+                  Locução e apresentação ao vivo de programas da grade (incluindo o <em>Claquete Gazeta</em>), elaboração de roteiros e redação de notas e boletins informativos em tempo real. Criação e gestão de conteúdos para as redes sociais da emissora, reportagens de campo com entradas ao vivo, cobertura externa de eventos (como o Influent Summit 2026) e suporte na rotina do laboratório de rádio.
+                </p>
+              </div>
+
+              <!-- ATIVAR EM 2027: Colunista no @debatenamesa
+              <div class="border-l-2 border-accent pl-4 space-y-1">
+                <h3 class="text-base sm:text-lg font-bold text-ink">@debatenamesa</h3>
+                <p class="text-sm text-ink-muted leading-relaxed" data-i18n="exp_debate_desc">
+                  Colunista no Instagram com duas publicações mensais sobre política, economia e debate público em linguagem clara e analítica.
+                </p>
+              </div>
+              -->
+
+              <div class="border-l-2 border-accent-soft pl-4 space-y-2">
+                <h3 class="text-base sm:text-lg font-bold text-ink">Primeira Voz <span class="text-xs font-semibold text-ink-light" data-i18n="exp_done">(Projeto autoral concluído)</span></h3>
+                <p class="text-sm text-ink-muted leading-relaxed" data-i18n="exp_pv_desc">
+                  Idealização, curadoria e gestão completa de portal independente de notícias. Atuei na apuração e redação de resumos semanais sobre política e acontecimentos do Brasil e do mundo, além de estruturar o site, o planejamento editorial e a adaptação visual dos conteúdos para redes sociais.
+                </p>
+                <a
+                  href="https://share.google/HiZiIABbmJvHTrueE"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-bold text-accent hover:underline"
+                  data-i18n="exp_pv_link"
+                >
+                  Acessar o Primeira Voz →
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-accent-tint rounded-2xl p-5 sm:p-6 border border-accent-soft relative overflow-hidden">
+            <div class="absolute -top-6 -right-6 w-20 h-20 rounded-full bg-accent"></div>
+            <p class="text-xs font-bold uppercase tracking-wider text-accent mb-3" data-i18n="skills_title">Competências</p>
+            <ul class="space-y-2.5 text-sm font-medium text-ink">
+              <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-accent"></span><span data-i18n="sk_1">Comunicação verbal/escrita & Entrevistas ao vivo</span></li>
+              <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-accent"></span><span data-i18n="sk_2">Texto & Roteiro Radiofônico</span></li>
+              <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-accent"></span><span data-i18n="sk_3">Canva, CapCut, Premiere & Audition (básico)</span></li>
+              <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-accent"></span><span data-i18n="sk_4">Excel, Word & PowerPoint (intermediário)</span></li>
+              <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-accent"></span><span data-i18n="sk_5">Gestão de Sites & Redes Sociais</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: PROJECT 1 -->
+    <section id="project-1" class="slide-card p-6 sm:p-10 lg:p-12">
+      <div class="flex gap-5 sm:gap-8 items-start">
+        <aside class="hidden sm:block step-rail pt-2" aria-hidden="true">
+          <a href="#hello" class="step-dot">1</a>
+          <a href="#education" class="step-dot">2</a>
+          <a href="#experience" class="step-dot">3</a>
+          <a href="#project-1" class="step-dot active">4</a>
+          <a href="#project-2" class="step-dot">5</a>
+          <a href="#project-3" class="step-dot">6</a>
+          <a href="#project-4" class="step-dot">7</a>
+          <a href="#drive-archive" class="step-dot">8</a>
+          <a href="#contact" class="step-dot">9</a>
+        </aside>
+
+        <div class="flex-1 space-y-5">
+
+          <!-- DESTAQUE: REPORTAGEM EM ÁUDIO -->
+          <div class="mb-8 rounded-2xl border border-accent-soft bg-accent-tint p-5 sm:p-7">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="inline-flex items-center rounded-full bg-accent px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-white" data-i18n="audio_badge">Destaque</span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-accent" data-i18n="audio_format">Reportagem em áudio</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-ink mb-2" data-i18n="audio_title">Universidade no Ar — Motoristas e entregadores de aplicativos</h2>
+            <p class="text-sm text-ink-muted leading-relaxed mb-4 max-w-2xl" data-i18n="audio_desc">Produção jornalística em áudio sobre a realidade de motoristas e entregadores que trabalham por meio de aplicativos.</p>
+            <audio controls preload="metadata" class="w-full">
+              <source src="reportagem-universidade-no-ar.mp3" type="audio/mpeg">
+              Seu navegador não suporta a reprodução de áudio.
+            </audio>
+            <p class="mt-3 text-[11px] text-ink-light" data-i18n="audio_note">Ouça a reportagem diretamente pelo portfólio.</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-accent" data-i18n="p1_kicker">Projeto 1</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-ink" data-i18n="p1_title">Cobertura da Bienal (Abertura)</h2>
+            </div>
+            <a href="https://youtu.be/JAaLQ4nA3BQ" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-accent hover:underline" data-i18n="open_yt">Abrir no YouTube →</a>
+          </div>
+
+          <div class="video-frame shadow-sm">
+            <iframe src="https://www.youtube.com/embed/JAaLQ4nA3BQ" title="Cobertura da Bienal (Abertura)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+
+          <p class="text-sm text-ink-muted leading-relaxed max-w-2xl" data-i18n="p1_desc">
+            Registro jornalístico da abertura da Bienal, com apuração presencial e captação dos principais destaques culturais do evento.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: PROJECT 2 -->
+    <section id="project-2" class="slide-card p-6 sm:p-10 lg:p-12">
+      <div class="flex gap-5 sm:gap-8 items-start">
+        <aside class="hidden sm:block step-rail pt-2" aria-hidden="true">
+          <a href="#hello" class="step-dot">1</a>
+          <a href="#education" class="step-dot">2</a>
+          <a href="#experience" class="step-dot">3</a>
+          <a href="#project-1" class="step-dot">4</a>
+          <a href="#project-2" class="step-dot active">5</a>
+          <a href="#project-3" class="step-dot">6</a>
+          <a href="#project-4" class="step-dot">7</a>
+          <a href="#drive-archive" class="step-dot">8</a>
+          <a href="#contact" class="step-dot">9</a>
+        </aside>
+
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <p class="text-xs font-bold uppercase tracking-widest text-accent" data-i18n="p2_kicker">Projeto 2</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink" data-i18n="p2_title">Entrevista com Ellen — Influent Summit</h2>
+            <p class="text-sm text-ink-muted leading-relaxed" data-i18n="p2_desc">
+              Entrevista realizada durante a cobertura do Influent Summit, explorando bastidores, tendências e comunicação no ambiente digital.
+            </p>
+            <a href="https://youtu.be/-tpEXTaygsY" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2 rounded-full border border-accent text-accent text-xs font-bold hover:bg-accent-tint transition" data-i18n="open_yt">
+              Abrir no YouTube →
+            </a>
+          </div>
+          <div class="lg:col-span-7">
+            <div class="video-frame shadow-sm">
+              <iframe src="https://www.youtube.com/embed/-tpEXTaygsY" title="Entrevista com Ellen — Influent Summit" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: PROJECT 3 -->
+    <section id="project-3" class="slide-card p-6 sm:p-10 lg:p-12">
+      <div class="flex gap-5 sm:gap-8 items-start">
+        <aside class="hidden sm:block step-rail pt-2" aria-hidden="true">
+          <a href="#hello" class="step-dot">1</a>
+          <a href="#education" class="step-dot">2</a>
+          <a href="#experience" class="step-dot">3</a>
+          <a href="#project-1" class="step-dot">4</a>
+          <a href="#project-2" class="step-dot">5</a>
+          <a href="#project-3" class="step-dot active">6</a>
+          <a href="#project-4" class="step-dot">7</a>
+          <a href="#drive-archive" class="step-dot">8</a>
+          <a href="#contact" class="step-dot">9</a>
+        </aside>
+
+        <div class="flex-1 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-accent" data-i18n="p3_kicker">Projeto 3</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-ink" data-i18n="p3_title">Entrevista com Ágatha Félix — Claquete Gazeta</h2>
+            </div>
+            <a href="https://www.youtube.com/live/bpYgpFkDd4M?t=2312" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-accent hover:underline" data-i18n="open_yt_exact">Abrir no minuto exato →</a>
+          </div>
+
+          <div class="video-frame shadow-sm">
+            <iframe src="https://www.youtube.com/embed/bpYgpFkDd4M?start=2312" title="Entrevista com Ágatha Félix — Claquete Gazeta" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+
+          <p class="text-sm text-ink-muted leading-relaxed max-w-2xl" data-i18n="p3_desc">
+            Entrevista ao vivo no programa Claquete Gazeta (Rádio Gazeta Online). O player já começa diretamente no momento da conversa.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: PROJECT 4 -->
+    <section id="project-4" class="slide-card p-6 sm:p-10 lg:p-12">
+      <div class="absolute top-6 right-8 orange-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+
+      <div class="flex gap-5 sm:gap-8 items-start">
+        <aside class="hidden sm:block step-rail pt-2" aria-hidden="true">
+          <a href="#hello" class="step-dot">1</a>
+          <a href="#education" class="step-dot">2</a>
+          <a href="#experience" class="step-dot">3</a>
+          <a href="#project-1" class="step-dot">4</a>
+          <a href="#project-2" class="step-dot">5</a>
+          <a href="#project-3" class="step-dot">6</a>
+          <a href="#project-4" class="step-dot active">7</a>
+          <a href="#drive-archive" class="step-dot">8</a>
+          <a href="#contact" class="step-dot">9</a>
+        </aside>
+
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7">
+            <div class="video-frame shadow-sm">
+              <iframe src="https://www.youtube.com/embed/-xz0aKg6P1Q" title="Cobertura Gemini — Parceria Faculdade Cásper Líbero" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+          <div class="lg:col-span-5 space-y-4">
+            <p class="text-xs font-bold uppercase tracking-widest text-accent" data-i18n="p4_kicker">Projeto 4</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink" data-i18n="p4_title">Cobertura Gemini — Cásper Líbero</h2>
+            <p class="text-sm text-ink-muted leading-relaxed" data-i18n="p4_desc">
+              Minha primeira cobertura de evento ao vivo, realizada em parceria com a Faculdade Cásper Líbero sobre tecnologia e inteligência artificial.
+            </p>
+            <a href="https://youtu.be/-xz0aKg6P1Q" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2 rounded-full border border-accent text-accent text-xs font-bold hover:bg-accent-tint transition" data-i18n="open_yt">
+              Abrir no YouTube →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: MATÉRIAS PUBLICADAS E FOTOS DE REPORTAGEM -->
+    <section id="drive-archive" class="slide-card p-6 sm:p-10 lg:p-12">
+      <div class="flex gap-5 sm:gap-8 items-start">
+        <aside class="hidden sm:block step-rail pt-2" aria-hidden="true">
+          <a href="#hello" class="step-dot">1</a>
+          <a href="#education" class="step-dot">2</a>
+          <a href="#experience" class="step-dot">3</a>
+          <a href="#project-1" class="step-dot">4</a>
+          <a href="#project-2" class="step-dot">5</a>
+          <a href="#project-3" class="step-dot">6</a>
+          <a href="#project-4" class="step-dot">7</a>
+          <a href="#drive-archive" class="step-dot active">8</a>
+          <a href="#contact" class="step-dot">9</a>
+        </aside>
+
+        <div class="flex-1 space-y-8">
+          <div class="space-y-2">
+            <p class="text-xs font-bold uppercase tracking-widest text-accent" data-i18n="drive_kicker">PORTFÓLIO</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink" data-i18n="drive_title">Matérias publicadas</h2>
+            <p class="text-sm text-ink-muted max-w-2xl" data-i18n="drive_desc">
+              Reportagens e artigos publicados em diferentes veículos, acompanhados de registros de trabalho em campo.
+            </p>
+          </div>
+
+
+          <!-- MATÉRIAS PUBLICADAS -->
+          <div class="space-y-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-accent" data-i18n="published_kicker">Reportagens e artigos</p>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-ink" data-i18n="published_title">Matérias publicadas</h3>
+              <p class="text-sm text-ink-muted mt-1" data-i18n="published_desc">Seleção de reportagens e textos publicados em diferentes veículos e projetos editoriais.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="https://revistacasper.casperlibero.edu.br/edicao-43/a-carona-certeira/" target="_blank" rel="noopener noreferrer" class="group rounded-xl border border-accent-soft bg-white p-4 hover:border-accent hover:shadow-sm transition">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-accent">Revista Cásper • Edição 43</span>
+                <span class="mt-2 block text-sm font-extrabold text-ink group-hover:text-accent">A carona certeira</span>
+                <span class="mt-3 block text-xs font-bold text-accent" data-i18n="read_article">Ler matéria ↗</span>
+              </a>
+              <a href="https://agenzia.inf.br/cultura-do-silencio-onde-os-surdos-podem-ver-e-sentir-para-ouvir/" target="_blank" rel="noopener noreferrer" class="group rounded-xl border border-accent-soft bg-white p-4 hover:border-accent hover:shadow-sm transition">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-accent">Agenzia</span>
+                <span class="mt-2 block text-sm font-extrabold text-ink group-hover:text-accent">Cultura do silêncio: onde os surdos podem ver e sentir para ouvir</span>
+                <span class="mt-3 block text-xs font-bold text-accent" data-i18n="read_article">Ler matéria ↗</span>
+              </a>
+              <a href="https://www.criticandculture.com.br/post/i-m-alive-o-retorno-de-c%C3%A9line-dion-aos-palcos" target="_blank" rel="noopener noreferrer" class="group rounded-xl border border-accent-soft bg-white p-4 hover:border-accent hover:shadow-sm transition">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-accent">Critic and Culture</span>
+                <span class="mt-2 block text-sm font-extrabold text-ink group-hover:text-accent">“I’m Alive”: o retorno de Céline Dion aos palcos</span>
+                <span class="mt-3 block text-xs font-bold text-accent" data-i18n="read_article">Ler matéria ↗</span>
+              </a>
+              <a href="https://revistaesquinas.casperlibero.edu.br/cotidiano/quando-o-progresso-deixa-pessoas-para-tras/" target="_blank" rel="noopener noreferrer" class="group rounded-xl border border-accent-soft bg-white p-4 hover:border-accent hover:shadow-sm transition">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-accent">Revista Esquinas</span>
+                <span class="mt-2 block text-sm font-extrabold text-ink group-hover:text-accent">Quando o progresso deixa pessoas para trás</span>
+                <span class="mt-3 block text-xs font-bold text-accent" data-i18n="read_article">Ler matéria ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="border-t border-accent-soft"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <figure class="rounded-2xl overflow-hidden border border-accent-soft bg-white">
+              <img src="foto-radio-1.jpg" alt="Fábio durante uma reportagem externa na Avenida Paulista" class="w-full h-52 object-cover object-center" loading="lazy" />
+              <figcaption class="p-3 text-xs text-ink-muted">Reportagem externa — Rádio Gazeta Online</figcaption>
+            </figure>
+            <figure class="rounded-2xl overflow-hidden border border-accent-soft bg-white">
+              <img src="foto-radio-2.jpg" alt="Fábio em atividade de reportagem" class="w-full h-52 object-cover object-center" loading="lazy" />
+              <figcaption class="p-3 text-xs text-ink-muted">Bastidores da produção jornalística</figcaption>
+            </figure>
+          </div>
+    </section>
+
+    <!-- SLIDE 10: THANK YOU / OBRIGADO + RODAPÉ COM AVISO DE IA -->
+    <section id="contact" class="slide-card p-6 sm:p-10 lg:p-12">
+      <div class="absolute top-6 right-8 orange-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+
+      <!-- Arco decorativo direito -->
+      <svg class="absolute bottom-0 right-0 w-56 h-56 pointer-events-none opacity-80" viewBox="0 0 240 240" aria-hidden="true">
+        <circle cx="240" cy="180" r="140" fill="none" stroke="#FDE6DB" stroke-width="16" />
+      </svg>
+
+      <div class="relative z-10 flex gap-5 sm:gap-8 items-center">
+        <aside class="hidden sm:block step-rail" aria-hidden="true">
+          <a href="#hello" class="step-dot">1</a>
+          <a href="#education" class="step-dot">2</a>
+          <a href="#experience" class="step-dot">3</a>
+          <a href="#project-1" class="step-dot">4</a>
+          <a href="#project-2" class="step-dot">5</a>
+          <a href="#project-3" class="step-dot">6</a>
+          <a href="#project-4" class="step-dot">7</a>
+          <a href="#drive-archive" class="step-dot">8</a>
+          <a href="#contact" class="step-dot active">9</a>
+        </aside>
+
+        <div class="flex-1 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-5 flex justify-center">
+            <div class="w-48 h-60 rounded-full overflow-hidden border-4 border-accent-soft shadow-md bg-accent-tint">
+              <img src="foto-perfil.jpg" alt="Fábio Almeida" class="w-full h-full object-cover object-center" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="md:col-span-7 space-y-4">
+            <h2 class="text-4xl sm:text-5xl font-extrabold text-ink tracking-tight" data-i18n="thanks_title">Obrigado</h2>
+            <p class="text-sm font-bold text-accent uppercase tracking-wider" data-i18n="thanks_sub">Links & Contato</p>
+
+            <ul class="space-y-2 text-sm text-ink-muted">
+              <li><strong class="text-ink" data-i18n="thanks_email_label">E-mail:</strong> <a href="mailto:fa.barretalm@gmail.com" class="text-accent hover:underline">fa.barretalm@gmail.com</a></li>
+              <li><strong class="text-ink" data-i18n="thanks_phone_label">Telefone / WhatsApp:</strong> <a href="tel:+5511976364353" class="text-accent hover:underline">(11) 97636-4353</a></li>
+              <li><strong class="text-ink">LinkedIn:</strong> <a href="https://www.linkedin.com/in/fábio-barreto-de-almeida-4718a9357?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline" data-i18n="thanks_linkedin">Fábio Barreto de Almeida</a></li>
+              <!-- ATIVAR EM 2027: <li><strong class="text-ink">Instagram:</strong> @debatenamesa</li> -->
+              <li><strong class="text-ink" data-i18n="thanks_loc_label">Local:</strong> São Paulo, Brasil</li>
+            </ul>
+
+            <p class="pt-4 mt-4 border-t border-accent-soft text-xs text-ink-light" data-i18n="footer_ai">
+              Site gerado com a ajuda de Inteligência Artificial.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Script para alternar entre Português (PT) e Inglês (EN) -->
+  <script>
+    const translations = {
+      pt: {
+        nav_hello: 'Olá',
+        nav_edu: 'Formação',
+        nav_exp: 'Experiência',
+        nav_projects: 'Projetos',
+        nav_drive: 'Matérias',
+        cover_sub: 'Jornalismo • 2027',
+        hello_title: 'Olá,',
+        hello_name: 'Eu sou o Fábio Almeida',
+        hello_role: 'Estudante de Jornalismo | Rádio & Mídia Digital',
+        hello_bio: 'Estudante de Jornalismo na Faculdade Cásper Líbero (3º ano) e apresentador do programa <strong>Claquete Gazeta</strong> na Rádio Gazeta Online. Unindo apuração, comunicação ao vivo e análise de política, economia e cultura.',
+        hello_btn_drive: 'Ver matérias publicadas',
+        photo_slot_title: 'Jornalismo em campo',
+        photo_slot_desc: 'Registros de reportagens externas e experiências na Rádio Gazeta Online.',
+        open_photos_short: 'Ver fotos →',
+        edu_title: 'Formação',
+        edu_casper_desc: 'Bacharelado em Jornalismo (3º ano em andamento). Participação ativa em coberturas especiais, rádio laboratório e projetos editoriais.',
+        edu_enap_date: 'Maio/2026 • 50 horas • Nota 95',
+        edu_enap_title: 'Enap — Comunicação Assertiva: Oratória, Retórica e Técnicas de Apresentação',
+        edu_enap_desc: 'Certificação pela Escola Nacional de Administração Pública (Enap), concluída entre 07/05/2026 e 24/05/2026 (Turma MAI/2026).',
+        edu_casper_int_date: 'Junho/2026 • Percurso Formativo I',
+        edu_casper_int_title: 'Cásper Líbero — Práticas de Narrativas Multimídia',
+        edu_casper_int_desc: 'Certificação Intermediária por Competências referente aos dois primeiros semestres letivos do curso de Jornalismo (texto, áudio e vídeo). Emitido em 30/06/2026.',
+        edu_crisis_date: 'Maio/2026 • 4 horas',
+        edu_crisis_title: 'Cásper Líbero — Gestão de Crise nas Redes Sociais',
+        edu_crisis_desc: 'Curso ministrado pelo Prof. Ricardo Nóbrega na Faculdade Cásper Líbero. Emitido em 06/05/2026.',
+        edu_etec_title: 'ETEC Vasco Antônio Venchiarutti',
+        edu_etec_desc: 'Ensino Médio Completo e formação em Logística e Gestão de Negócios (2020 – 2023).',
+        edu_linkedin_desc: 'Acompanhe minha trajetória acadêmica, certificados e atualizações profissionais diretamente no LinkedIn.',
+        edu_linkedin_btn: 'Acessar meu LinkedIn →',
+        focus_label: 'Foco',
+        focus_val: 'Política, Economia, Mídia, Sociedade & Cultura',
+        lang_label: 'Idiomas',
+        lang_val: 'Português (Nativo)<br/>Inglês (B2)<br/>Italiano (A1)<br/>Libras (Básico)',
+        location_label: 'Localização',
+        exp_title: 'Experiência',
+        exp_radio_date: '2026 – Atual',
+        exp_radio_role: 'Monitor de Órgão Laboratorial de Rádio — <span class="text-accent">Rádio Gazeta Online</span>',
+        exp_radio_desc: 'Locução e apresentação ao vivo de programas da grade (incluindo o <em>Claquete Gazeta</em>), elaboração de roteiros e redação de notas e boletins informativos em tempo real. Criação e gestão de conteúdos para as redes sociais da emissora, reportagens de campo com entradas ao vivo, cobertura externa de eventos (como o Influent Summit 2026) e suporte na rotina do laboratório de rádio.',
+        exp_debate_desc: 'Colunista no Instagram com duas publicações mensais sobre política, economia e debate público em linguagem clara e analítica.',
+        exp_done: '(Projeto autoral concluído)',
+        exp_pv_desc: 'Idealização, curadoria e gestão completa de portal independente de notícias. Atuei na apuração e redação de resumos semanais sobre política e acontecimentos do Brasil e do mundo, além de estruturar o site, o planejamento editorial e a adaptação visual dos conteúdos para redes sociais.',
+        exp_pv_link: 'Acessar o Primeira Voz →',
+        skills_title: 'Competências',
+        sk_1: 'Comunicação verbal/escrita & Entrevistas ao vivo',
+        sk_2: 'Texto & Roteiro Radiofônico',
+        sk_3: 'Canva, CapCut, Premiere & Audition (básico)',
+        sk_4: 'Excel, Word & PowerPoint (intermediário)',
+        sk_5: 'Gestão de Sites & Redes Sociais',
+        audio_badge: 'Destaque',
+        audio_format: 'Reportagem em áudio',
+        audio_title: 'Universidade no Ar — Motoristas e entregadores de aplicativos',
+        audio_desc: 'Produção jornalística em áudio sobre a realidade de motoristas e entregadores que trabalham por meio de aplicativos.',
+        audio_note: 'Ouça a reportagem diretamente pelo portfólio.',
+        published_kicker: 'Reportagens e artigos',
+        published_title: 'Matérias publicadas',
+        published_desc: 'Seleção de reportagens e textos publicados em diferentes veículos e projetos editoriais.',
+        read_article: 'Ler matéria ↗',
+        p1_kicker: 'Projeto 1',
+        p1_title: 'Cobertura da Bienal (Abertura)',
+        p1_desc: 'Registro jornalístico da abertura da Bienal, com apuração presencial e captação dos principais destaques culturais do evento.',
+        p2_kicker: 'Projeto 2',
+        p2_title: 'Entrevista com Ellen — Influent Summit',
+        p2_desc: 'Entrevista realizada durante a cobertura do Influent Summit, explorando bastidores, tendências e comunicação no ambiente digital.',
+        p3_kicker: 'Projeto 3',
+        p3_title: 'Entrevista com Ágatha Félix — Claquete Gazeta',
+        p3_desc: 'Entrevista ao vivo no programa Claquete Gazeta (Rádio Gazeta Online). O player já começa diretamente no momento da conversa.',
+        p4_kicker: 'Projeto 4',
+        p4_title: 'Cobertura Gemini — Cásper Líbero',
+        p4_desc: 'Minha primeira cobertura de evento ao vivo, realizada em parceria com a Faculdade Cásper Líbero sobre tecnologia e inteligência artificial.',
+        open_yt: 'Abrir no YouTube →',
+        open_yt_exact: 'Abrir no minuto exato →',
+        drive_kicker: 'PORTFÓLIO',
+        drive_title: 'Matérias publicadas',
+        drive_desc: 'Reportagens e artigos publicados em diferentes veículos, acompanhados de registros de trabalho em campo.',
+        thanks_title: 'Obrigado',
+        thanks_sub: 'Links & Contato',
+        thanks_email_label: 'E-mail:',
+        thanks_phone_label: 'Telefone / WhatsApp:',
+        thanks_linkedin: 'Fábio Barreto de Almeida',
+        thanks_loc_label: 'Local:',
+        footer_ai: 'Site gerado com a ajuda de Inteligência Artificial.'
+      },
+      en: {
+        nav_hello: 'Hello',
+        nav_edu: 'Education',
+        nav_exp: 'Experience',
+        nav_projects: 'Projects',
+        nav_drive: 'Articles',
+        cover_sub: 'Journalism • 2027',
+        hello_title: 'Hello,',
+        hello_name: "I'm Fábio Almeida",
+        hello_role: 'Journalism Student | Radio & Digital Media',
+        hello_bio: 'Journalism student at Faculdade Cásper Líbero (3rd year) and host of <strong>Claquete Gazeta</strong> at Rádio Gazeta Online. Combining reporting, live broadcasting, and political, economic, and cultural analysis.',
+        hello_btn_drive: 'View published articles',
+        photo_slot_title: 'Reporting in the field',
+        photo_slot_desc: 'A glimpse of field reporting and experiences at Rádio Gazeta Online.',
+        open_photos_short: 'View photos →',
+        edu_title: 'Education',
+        edu_casper_desc: 'B.A. in Journalism (3rd year in progress). Active participation in special event coverage, campus radio, and editorial projects.',
+        edu_enap_date: 'May 2026 • 50 hours • Grade 95/100',
+        edu_enap_title: 'Enap — Assertive Communication: Public Speaking, Rhetoric & Presentation Skills',
+        edu_enap_desc: 'Certified by Brazil’s National School of Public Administration (Enap), completed between May 7 and May 24, 2026 (Class MAI/2026).',
+        edu_casper_int_date: 'June 2026 • Training Track I',
+        edu_casper_int_title: 'Cásper Líbero — Multimedia Narrative Practices',
+        edu_casper_int_desc: 'Intermediate Competency Certification covering the first two semesters of the Journalism degree (text, audio, and video). Issued June 30, 2026.',
+        edu_crisis_date: 'May 2026 • 4 hours',
+        edu_crisis_title: 'Cásper Líbero — Social Media Crisis Management',
+        edu_crisis_desc: 'Course taught by Prof. Ricardo Nóbrega at Faculdade Cásper Líbero. Issued May 6, 2026.',
+        edu_etec_title: 'ETEC Vasco Antônio Venchiarutti',
+        edu_etec_desc: 'High School Diploma and Technical Degree in Logistics & Business Management (2020 – 2023).',
+        edu_linkedin_desc: 'Follow my academic path, certificates, and professional updates directly on LinkedIn.',
+        edu_linkedin_btn: 'Visit my LinkedIn →',
+        focus_label: 'Focus',
+        focus_val: 'Politics, Economy, Media, Society & Culture',
+        lang_label: 'Languages',
+        lang_val: 'Portuguese (Native)<br/>English (B2)<br/>Italian (A1)<br/>Libras (Basic)',
+        location_label: 'Location',
+        exp_title: 'Experience',
+        exp_radio_date: '2026 – Present',
+        exp_radio_role: 'Radio Lab Monitor — <span class="text-accent">Rádio Gazeta Online</span>',
+        exp_radio_desc: 'Live announcing and hosting of scheduled radio shows (including <em>Claquete Gazeta</em>), scriptwriting, and real-time news notes and bulletins. Content creation and management for the station’s social media channels, field reporting with live hits, external event coverage (such as Influent Summit 2026), and day-to-day support in the radio lab.',
+        exp_debate_desc: 'Instagram columnist publishing twice a month on politics, economics, and public debate in clear, analytical language.',
+        exp_done: '(Completed independent project)',
+        exp_pv_desc: 'Conceived, curated, and managed an independent news portal. Responsible for researching and writing weekly digests on Brazilian and global politics, structuring the website, planning editorial calendars, and adapting visual content for social media.',
+        exp_pv_link: 'Visit Primeira Voz →',
+        skills_title: 'Skills',
+        sk_1: 'Verbal/written communication & Live interviews',
+        sk_2: 'Radio writing & scripting',
+        sk_3: 'Canva, CapCut, Premiere & Audition (basic)',
+        sk_4: 'Excel, Word & PowerPoint (intermediate)',
+        sk_5: 'Website & Social Media Management',
+        audio_badge: 'Featured',
+        audio_format: 'Audio report',
+        audio_title: 'Universidade no Ar — App-based drivers and delivery workers',
+        audio_desc: 'An audio journalism piece about the experiences of drivers and delivery workers who work through digital platforms.',
+        audio_note: 'Listen to the report directly in this portfolio.',
+        published_kicker: 'Reports and articles',
+        published_title: 'Published articles',
+        published_desc: 'A selection of reports and articles published by different outlets and editorial projects.',
+        read_article: 'Read article ↗',
+        p1_kicker: 'Project 1',
+        p1_title: 'Bienal Book Fair Coverage (Opening)',
+        p1_desc: 'On-site journalistic coverage of the Bienal opening, capturing key cultural highlights from the event.',
+        p2_kicker: 'Project 2',
+        p2_title: 'Interview with Ellen — Influent Summit',
+        p2_desc: 'Interview conducted during the Influent Summit coverage, exploring behind-the-scenes trends and digital communication.',
+        p3_kicker: 'Project 3',
+        p3_title: 'Interview with Ágatha Félix — Claquete Gazeta',
+        p3_desc: 'Live interview on Claquete Gazeta (Rádio Gazeta Online). The player starts directly at the exact conversation timestamp.',
+        p4_kicker: 'Project 4',
+        p4_title: 'Gemini Coverage — Cásper Líbero',
+        p4_desc: 'My first live event coverage, produced in partnership with Faculdade Cásper Líbero about technology and artificial intelligence.',
+        open_yt: 'Open on YouTube →',
+        open_yt_exact: 'Open at exact timestamp →',
+        drive_kicker: 'PORTFOLIO',
+        drive_title: 'Published articles',
+        drive_desc: 'Reports and articles published by different outlets, alongside photographs from field assignments.',
+        thanks_title: 'Thank you',
+        thanks_sub: 'Links & Contact',
+        thanks_email_label: 'Email:',
+        thanks_phone_label: 'Phone / WhatsApp:',
+        thanks_linkedin: 'Fábio Barreto de Almeida',
+        thanks_loc_label: 'Location:',
+        footer_ai: 'Website generated with the help of Artificial Intelligence.'
+      }
+    };
+
+    function setLanguage(lang) {
+      const dict = translations[lang] || translations.pt;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      const btnPt = document.getElementById('btn-pt');
+      const btnEn = document.getElementById('btn-en');
+
+      if (lang === 'en') {
+        btnEn.className = 'px-3.5 py-1 text-xs font-bold rounded-full transition cursor-pointer bg-accent text-white shadow-sm';
+        btnPt.className = 'px-3.5 py-1 text-xs font-bold rounded-full transition cursor-pointer text-ink-muted hover:text-accent';
+        btnEn.setAttribute('aria-pressed', 'true');
+        btnPt.setAttribute('aria-pressed', 'false');
+      } else {
+        btnPt.className = 'px-3.5 py-1 text-xs font-bold rounded-full transition cursor-pointer bg-accent text-white shadow-sm';
+        btnEn.className = 'px-3.5 py-1 text-xs font-bold rounded-full transition cursor-pointer text-ink-muted hover:text-accent';
+        btnPt.setAttribute('aria-pressed', 'true');
+        btnEn.setAttribute('aria-pressed', 'false');
+      }
+    }
+  </script>
+</body>
+</html>
